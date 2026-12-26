@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <body>
+        <h1 id="heading">Weather in Tirana</h1>
+        <p id="Result">Loading...</p>
+
+        <button id="ShowDurres">Show Durres</button>
+        <button id="ShowShkoder">Show Shkoder</button>
+
+        <script>
+            const Result = document.getElementById('Result');
+            const url = 'https://api.openweathermap.org/data/2.5/weather?q=Tirana&appid=your_api_key&units=metric';
+            
+            async function showWeather() {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) 
+                    throw new Error('Request Failed');
+                const data = await response.json();
+                Result.textContent = `it's $(data.current.temperature_2m) °C right now.`;
+            } catch (error) {
+                Result.textContent = "Couldn't load the weather. Try again later.";
+            }
+        }
+        
+            document.getElementById('ShowDurres').addEventListener('click', showWeather);
+            document.getElementById('ShowDurres').addEventListener('click', () => {
+                Result.textContent = "Loading...";
+            });
+            document.getElementById('ShowDurres').addEventListener('click', () => {
+                heading.textContent = "Weather in Durres";
+            });
+
+            document.getElementById('ShowShkoder').addEventListener('click', showWeather);
+            document.getElementById('ShowShkoder').addEventListener('click', () => {
+                Result.textContent = "Loading...";
+            });
+            document.getElementById('ShowShkoder').addEventListener('click', () => {
+                heading.textContent = "Weather in Shkoder";
+            });
+            
+        </script>
+    </body>
+</html>

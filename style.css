@@ -1,0 +1,30 @@
+body { 
+    background-color: #fdf6ec;
+    color: #3b2a20;
+    justify-items: center;
+}
+
+header {
+    color: #b45309;
+}
+
+table {
+    border-collapse: collapse;
+    border: #3b2a20 1px solid;
+    text-align: center;
+    width: 300px;
+    background: #ffffff;
+    color: #3b2a20;
+}
+
+#menu {
+    margin-top: 20px;
+    color: #b45309;
+    text-align: center;
+}
+
+th, td {
+    border: #3b2a20 1px solid;
+    padding: 10px;
+}
+
