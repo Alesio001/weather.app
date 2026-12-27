@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <body>
+        <h1 id="heading">Weather in Tirana</h1>
+        <p id="Result">Loading...</p>
+
+        <button id="ShowDurres">Show Durres</button>
+        <button id="ShowShkoder">Show Shkoder</button>
+
+        <script>
+           const heading = document.getElementById("heading");
+           const result = document.getElementById("Result");
+
+            async function showWeather(city, latitude, longitude) {
+            heading.textContent = `Weather in ${city}`;
+            result.textContent = "Loading...";
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`;
+
+            try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Request failed");
+            const data = await response.json();
+            result.textContent = `It's ${data.current.temperature_2m} °C right now.`;
+            } catch (error) {
+            console.error(error);
+            result.textContent = "Couldn't load the weather. Try again later.";
+            }
+        }
+
+            document.getElementById("ShowDurres").addEventListener("click", () => showWeather("Durrës", 41.32, 19.45));
+            document.getElementById("ShowShkoder").addEventListener("click", () => showWeather("Shkodër", 42.07, 19.51));
+
+            showWeather("Tirana", 41.33, 19.82);
+                    
+        </script>
+    </body>
+</html>
